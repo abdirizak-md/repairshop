@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Progress Bars — Demo</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <style>
+        :root {
+            --bg: #f5f6f7;
+            --red: #d62828;
+            --bar-height: 48px;
+            --max-width: 840px;
+            --pad: 28px;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        .box-container {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            background: var(--bg);
+            font-family: "Segoe UI";
+            padding: 48px 16px;
+            color: #222;
+        }
+
+        .wrap {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+
+        .bar-track {
+            width: 100%;
+            margin-bottom: 20px;
+            height: var(--bar-height);
+            display: block;
+            background-color: #888;
+        }
+
+        /* The red filling element (starts at width:0; we animate it to a % of parent) */
+        .bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(0deg, var(--red), #c21f1f);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            color: #fff;
+            font-weight: 700;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+            overflow: hidden;
+            transition: width 1.6s cubic-bezier(.2, .9, .3, 1);
+            white-space: nowrap;
+            font-size: 16px;
+        }
+
+        .label {
+            padding-right: 12px;
+        }
+
+        .percent {
+            min-width: 36px;
+            text-align: right;
+        }
+
+        /* small screens */
+        @media (max-width:520px) {
+            :root {
+                --bar-height: 44px;
+                --pad: 16px
+            }
+
+            .bar-fill {
+                padding: 0 12px;
+                font-size: 15px
+            }
+        }
+
+        input {
+            padding: .5rem 1rem;
+        }
+        label {
+            position: absolute;
+            top: 10px;
+            left: 16px;
+            font-size: 1.3rem;
+            background-color: #fff;
+            padding: 0 5px;
+            transition: transform .3s ease, color .3s ease;
+        }
+
+        input:focus+label {
+            transform: translateY(-15px);
+            color: #c21f1f;
+        }
+        input:focus {
+            border-color: #c21f1f;
+        }
+        
+    </style>
+</head>
+
+<body>
+    <!-- <div class="box-container">
+        <div class="wrap">
+            <div class="bar-track">
+                <div class="bar-fill" data-value="84">
+                    <div class="label">Diagnostics</div>
+                    <div class="percent">0%</div>
+                </div>
+            </div>
+    
+            <div class="bar-track">
+                <div class="bar-fill" data-value="95">
+                    <div class="label">Replacment</div>
+                    <div class="percent">0%</div>
+                </div>
+            </div>
+    
+            <div class="bar-track">
+                <div class="bar-fill" data-value="86">
+                    <div class="label">Device Repair</div>
+                    <div class="percent">0%</div>
+                </div>
+            </div>
+        </div>
+    </div> -->
+
+    <input type="text" name="" id="">
+    <label for="">name</label>
+    <script>
+        // Animate fill + count-up using requestAnimationFrame (smooth)
+        document.addEventListener('DOMContentLoaded', () => {
+            const fills = Array.from(document.querySelectorAll('.bar-fill'));
+            fills.forEach((el, idx) => {
+                const target = Math.max(0, Math.min(100, parseInt(el.dataset.value || '0', 10)));
+                const percentEl = el.querySelector('.percent');
+
+
+                // Start from 0
+                el.style.width = '0%';
+                percentEl.textContent = '0%';
+
+                // Small stagger so they don't all start at once
+                const startDelay = 200 + idx * 220; // ms
+                const duration = 1400; // ms for width & count
+
+                setTimeout(() => {
+                    // Animate width (CSS transition handles smooth width change)
+                    el.style.width = target + '%';
+
+                    // Animate number with rAF
+                    const t0 = performance.now();
+                    function step(now) {
+                        const elapsed = now - t0;
+                        const progress = Math.min(1, elapsed / duration);
+                        // easeOutCubic
+                        const eased = 1 - Math.pow(1 - progress, 3);
+                        const current = Math.round(eased * target);
+                        percentEl.textContent = current + '%';
+                        if (progress < 1) {
+                            requestAnimationFrame(step);
+                        } else {
+                            percentEl.textContent = target + '%';
+                        }
+                    }
+                    requestAnimationFrame(step);
+                }, startDelay);
+
+            });
+        });
+    </script>
+</body>
+
+</html>

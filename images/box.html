@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smooth Fill Box</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    .container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    .box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 1rem 2rem;
+      background-color: #42445A;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .box::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 0%;
+      height: 100%;
+      background-color: #000;
+      z-index: 0;
+      transition: width 0.8s ease;
+    }
+
+    .box:hover::before {
+      width: 100%;
+      left: 0;
+      right: auto;
+    }
+
+    .box:hover {
+      transform: translateY(-5px);
+    }
+
+    .box h2,
+    .box span,
+    .box p {
+      position: relative;
+      z-index: 1;
+    }
+
+    .box h2 {
+      color: white;
+      font-size: 1.4rem;
+      padding: 0 1rem;
+    }
+
+    .box span {
+      color: white;
+      font-size: 1.4rem;
+      padding: 0 1rem;
+    }
+
+    .box p {
+      color: whitesmoke;
+      font-size: 1rem;
+      padding: 0 1rem;
+      max-width: 400px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="box">
+      <h2>🌟</h2>
+      <div class="title">
+        <span>Quality Services</span>
+        <p>
+          box-shadow is the only way for future use of this experience enhanced their understanding in terms of
+          practical and professional growth.
+        </p>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

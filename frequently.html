@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Netflix FAQ</title>
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: #000;
+        color: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 50px 0;
+    }
+
+    .dropdown-box {
+        width: 90%;
+        max-width: 700px;
+    }
+
+    .dropdown {
+        width: 100%;
+        background-color: #303030;
+        color: #fff;
+        padding: 18px 24px;
+        border: none;
+        text-align: left;
+        font-size: 1.1rem;
+        font-weight: 500;
+        cursor: pointer;#42445A
+        transition: background-color 0.3s ease;
+        border-bottom: 1px solid #555;
+    }
+
+    .dropdown:hover {
+        background-color: #454545;
+    }
+
+    .dropdown-content {
+        background-color: #181818;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease, padding 0.3s ease;
+        padding: 0 24px;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: #ccc;
+    }
+
+    .dropdown-content.show {
+        max-height: 500px;
+        padding: 16px 24px;
+    }
+
+    .dropdown-content a {
+        color: #e50914;
+        text-decoration: none;
+    }
+
+    .dropdown-content a:hover {
+        text-decoration: underline;
+    }
+</style>
+</head>
+<body>
+
+<div class="dropdown-box">
+    <button class="dropdown">O que é a Netflix?</button>
+    <div class="dropdown-content">
+        <p>A Netflix é um serviço de streaming que oferece uma ampla variedade de séries, filmes e documentários premiados em milhares de aparelhos conectados à internet.<br><br> Você pode assistir a quantos filmes e séries quiser, quando e onde quiser – tudo por um preço mensal acessível. Aqui você sempre encontra novidades. A cada semana, adicionamos novas séries e filmes.</p>
+    </div>
+
+    <button class="dropdown">Quanto custa a Netflix?</button>
+    <div class="dropdown-content">
+        <p>Assista à Netflix no seu celular, tablet, Smart TV, notebook ou <br> aparelho de streaming por uma taxa mensal única. Os planos <br> variam de R$18,90 a R$55,90 por mês. Sem contrato nem taxas extras.</p>
+    </div>
+
+    <button class="dropdown">O que muda no plano Básico com anúncios?</button>
+    <div class="dropdown-content">
+        <p>O plano Básico com anúncios é uma excelente maneira de assistir a séries e filmes por um preço mais baixo. Você pode assistir a seus títulos favoritos em qualquer aparelho e com intervalos limitados para anúncios. Este plano não permite downloads nem contém determinados filmes e séries com restrições de licenciamento. Há também algumas restrições de localização e aparelho. <a href="#">Saiba mais</a>.</p>
+    </div>
+
+    <button class="dropdown">Onde posso assistir?</button>
+    <div class="dropdown-content">
+        <p>Assista onde quiser, quando quiser. Faça login com sua conta Netflix em netflix.com para começar a assistir no computador ou em qualquer aparelho conectado à Internet compatível com o aplicativo Netflix, como Smart TVs, smartphones, tablets, aparelhos de streaming e videogames. <br> <br>Você também pode baixar a sua série favorita com o aplicativo Netflix para iOS, Android ou Windows 10. Use downloads para levar a Netflix para onde quiser sem precisar de conexão com a Internet. Leve a Netflix com você para qualquer lugar.</p>
+    </div>
+
+    <button class="dropdown">Como faço pra cancelar?</button>
+    <div class="dropdown-content">
+        <p>A Netflix é flexível. Não há contratos nem compromissos. Você pode cancelar a sua conta na internet com apenas dois cliques. Não há taxa de cancelamento – você pode começar ou encerrar a sua assinatura a qualquer momento.</p>
+    </div>
+
+    <button class="dropdown">O que eu posso assistir na Netflix?</button>
+    <div class="dropdown-content">
+        <p>A Netflix tem um grande catálogo de filmes, documentários, séries, originais Netflix premiados e muito mais. Assista o quanto quiser, quando quiser.</p>
+    </div>
+
+    <button class="dropdown">A Netflix é adequada pra crianças?</button>
+    <div class="dropdown-content">
+        <p>A experiência infantil da Netflix faz parte da sua assinatura para que as crianças se divirtam em seu próprio espaço com séries e filmes familiares sob a supervisão dos responsáveis. <br> <br> O recurso de controle parental, incluso nos perfis para crianças e protegido por PIN, permite restringir a classificação etária do conteúdo que as crianças podem ver e bloquear títulos específicos que você não quer que elas assistam.</p>
+    </div>
+</div>
+
+<script>
+    const dropdowns = document.querySelectorAll(".dropdown");
+
+    dropdowns.forEach(button => {
+        button.addEventListener("click", () => {
+            const content = button.nextElementSibling;
+
+            // Close all others
+            document.querySelectorAll(".dropdown-content").forEach(dc => {
+                if (dc !== content) dc.classList.remove("show");
+            });
+
+            // Toggle current one
+            content.classList.toggle("show");
+        });
+    });
+</script>
+
+</body>
+</html>
